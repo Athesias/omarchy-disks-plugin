@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -35,10 +36,10 @@ Panel {
   readonly property var currentScan: scanCache[currentPath] || null
   readonly property bool scanning: scanProc.running && activeScanPath === currentPath
   readonly property var listing: Model.visibleEntries(currentScan, folderRows)
-  readonly property color fg: root.bar ? root.bar.foreground : Color.foreground
+  readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
 
   function usageColor(drive) {
-    return Model.usedFraction(drive) >= root.warnAt ? Color.urgent : root.fg
+    return Model.usedFraction(drive) >= root.warnAt ? Commons.Color.urgent : root.fg
   }
 
   function refreshDrives() {
@@ -85,8 +86,14 @@ Panel {
 
   onOpenedChanged: if (opened) refreshDrives()
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // Panel doesn't carry the bar geometry BarWidget does, so lift it here. On a
+  // left/right bar the slot is the bar's width and one icon tall; on a
+  // top/bottom bar it is one icon wide and the bar's height.
+  readonly property bool vertical: bar ? bar.vertical : false
+  readonly property int barSize: bar ? bar.barSize : Style.bar.sizeHorizontal
+
+  implicitWidth: vertical ? barSize : button.implicitWidth
+  implicitHeight: vertical ? button.implicitHeight : barSize
 
   Process {
     id: drivesProc
@@ -198,7 +205,7 @@ Panel {
                 Rectangle {
                   anchors.fill: parent
                   radius: Style.cornerRadius
-                  color: driveMouse.containsMouse ? Style.hoverFillFor(root.fg, Color.accent, Color.urgent) : "transparent"
+                  color: driveMouse.containsMouse ? Style.hoverFillFor(root.fg, Commons.Color.accent, Commons.Color.urgent) : "transparent"
                   Behavior on color { ColorAnimation { duration: 120 } }
                 }
 
@@ -484,7 +491,7 @@ Panel {
     Rectangle {
       anchors.fill: parent
       radius: Style.cornerRadius
-      color: rowMouse.containsMouse && row.browsable ? Style.hoverFillFor(root.fg, Color.accent, Color.urgent) : "transparent"
+      color: rowMouse.containsMouse && row.browsable ? Style.hoverFillFor(root.fg, Commons.Color.accent, Commons.Color.urgent) : "transparent"
     }
 
     Rectangle {
