@@ -7,8 +7,9 @@ up the space. Disks and network shares that aren't mounted are listed too, and
 a click mounts them.
 
 <p>
-  <img src="preview.png" alt="Every drive with its fill level" width="360">
-  <img src="preview-folders.png" alt="A drive expanded into its largest folders" width="360">
+  <img src="preview.png" alt="Every drive and network share with its fill level, and two that aren't mounted" width="270">
+  <img src="preview-browse.png" alt="A drive's folders listed by name, one being measured, with the right-click menu open" width="270">
+  <img src="preview-folders.png" alt="A measured folder listing its contents biggest first" width="270">
 </p>
 
 It never changes what's on a drive: there is nothing to format, delete or
