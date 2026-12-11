@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "athesias.disks",
   "name": "Disks",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "athesias",
   "license": "MIT",
-  "description": "Read-only disk usage overview: every drive's fill level, with click-to-expand folder breakdowns.",
+  "description": "Disk usage overview: every drive and network share with its fill level, folder browsing with sizes calculated on demand, and click to mount.",
   "kinds": [
     "bar-widget"
   ],
@@ -14,7 +14,7 @@
   },
   "barWidget": {
     "displayName": "Disks",
-    "description": "How full each drive is, with the biggest folders on click",
+    "description": "How full each drive is, with folders to browse and measure",
     "category": "System",
     "allowMultiple": false,
     "defaultSection": "right"
