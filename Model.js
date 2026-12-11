@@ -25,8 +25,31 @@ function percent(drive) {
 
 function driveGlyph(drive) {
   if (!drive) return "󰋊"
+  if (drive.kind === "network") return String.fromCodePoint(0xF08F3)
+  if (drive.kind === "optical") return String.fromCodePoint(0xF05EE)
+  if (drive.kind === "card") return String.fromCodePoint(0xF0479)
   if (drive.removable || drive.transport === "usb") return "󰕓"
   return "󰋊"
+}
+
+// Entries from older helpers carry no "mounted" field; they were all mounted.
+function isMounted(drive) {
+  return !!drive && drive.mounted !== false
+}
+
+// Any mounted drive opens to its folders. Listing them is one readdir, so a
+// network share is fine too; sizes are only calculated when asked for.
+function browsable(drive) {
+  return isMounted(drive)
+}
+
+// The line under the usage bar, or in its place when there is no usage.
+function usageLine(drive) {
+  if (!drive) return ""
+  if (isMounted(drive)) return formatBytes(drive.avail) + " free of " + formatBytes(drive.size)
+  if (drive.kind === "card" || (drive.kind === "optical" && !(drive.size > 0))) return "No media"
+  if (drive.size > 0) return "Not mounted · " + formatBytes(drive.size)
+  return "Not mounted"
 }
 
 function driveSubtitle(drive) {
